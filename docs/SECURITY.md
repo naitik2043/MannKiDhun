@@ -7,6 +7,7 @@
 - Browser mutation requests must carry a synchronizer token in both the same-site `mannkidhun_csrf` cookie and the `X-CSRF-Token` header. The frontend attaches the header automatically for same-origin API / expression mutations; tokens are rotated when the signed-in session is cleared.
 
 - Passwords are stored with Werkzeug password hashing.
+- New accounts require explicit acceptance of the terms and privacy policy in both the browser form and registration API.
 - Session cookies are HttpOnly and SameSite=Lax; Secure cookies are opt-in through `MANNKIDHUN_COOKIE_SECURE=1`.
 - Responses include `X-Content-Type-Options: nosniff`, a strict-origin referrer policy, same-origin framing protection, and a Permissions Policy that limits camera/microphone access to this origin and disables geolocation. HSTS is emitted when secure cookies are enabled.
 - API HTTP errors use JSON responses; unexpected server exceptions are logged internally and return a generic message without exposing stack traces or implementation details.

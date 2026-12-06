@@ -3,16 +3,39 @@ import Header from "./Header.jsx";
 import SiteFooter from "./SiteFooter.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
 
-const suggestedPrompts = [
-  "Suggest something peaceful for the evening",
-  "Recommend romantic songs in Hindi",
-  "I want energetic music for travelling",
-  "Find motivational songs for studying",
-];
 const supportedMoods = [
   "happy", "sad", "angry", "neutral", "surprise", "romantic",
   "relaxed", "energetic", "motivational", "focused", "devotional",
 ];
+const discoveryCollections = {
+  vibe: {
+    label: "By vibe",
+    picks: [
+      { label: "Calm", prompt: "Suggest calm, peaceful music" },
+      { label: "Happy", prompt: "Recommend happy music" },
+      { label: "Romantic", prompt: "Recommend romantic songs" },
+      { label: "Energetic", prompt: "Find energetic music" },
+      { label: "Focused", prompt: "Suggest focused music for studying" },
+      { label: "Devotional", prompt: "Recommend devotional songs" },
+    ],
+  },
+  moment: {
+    label: "By moment",
+    picks: [
+      { label: "Study", prompt: "Find music for studying" },
+      { label: "Commute", prompt: "Suggest energetic music for travelling" },
+      { label: "Evening", prompt: "Suggest peaceful music for the evening" },
+      { label: "Workout", prompt: "Find energetic music for a workout" },
+      { label: "Wind down", prompt: "Recommend calm music for sleep" },
+    ],
+  },
+  language: {
+    label: "By language",
+    picks: ["Hindi", "Punjabi", "Tamil", "Telugu", "Bengali", "Gujarati", "Marathi", "Malayalam"].map(
+      (language) => ({ label: language, prompt: `Recommend ${language} songs` }),
+    ),
+  },
+};
 
 function canEditPlaylist(playlist) {
   return Boolean(playlist?.is_owner || playlist?.role === "editor" || playlist?.role === "owner");
@@ -37,6 +60,7 @@ function AssistantPage({ user, theme, toggleTheme }) {
   const [activeSong, setActiveSong] = useState(null);
   const [actionStatus, setActionStatus] = useState("");
   const [mode, setMode] = useState("match");
+  const [discoveryCollection, setDiscoveryCollection] = useState("vibe");
   const [currentMood, setCurrentMood] = useState(() => {
     const moodFromCheckIn = new URLSearchParams(window.location.search).get("mood")?.toLowerCase();
     return supportedMoods.includes(moodFromCheckIn) ? moodFromCheckIn : "";
@@ -1154,13 +1178,31 @@ function AssistantPage({ user, theme, toggleTheme }) {
             {actionStatus && <p className="assistant-status" role="status">{actionStatus}</p>}
 
             {messages.length === 1 && (
-              <div className="assistant-prompts" aria-label="Suggested requests">
-                {suggestedPrompts.map((prompt) => (
-                  <button type="button" key={prompt} onClick={() => ask(prompt)} disabled={loading}>
-                    {prompt}
-                  </button>
-                ))}
-              </div>
+              <section className="assistant-discover-start" aria-labelledby="discover-start-title">
+                <div className="assistant-discover-copy">
+                  <h2 id="discover-start-title">Start exploring</h2>
+                  <p>Pick a vibe, a moment, or a language. You can refine the request anytime.</p>
+                </div>
+                <div className="assistant-discover-tabs" aria-label="Browse catalogue by">
+                  {Object.entries(discoveryCollections).map(([key, collection]) => (
+                    <button
+                      type="button"
+                      key={key}
+                      aria-pressed={discoveryCollection === key}
+                      onClick={() => setDiscoveryCollection(key)}
+                    >
+                      {collection.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="assistant-prompts" aria-label={`${discoveryCollections[discoveryCollection].label} suggestions`}>
+                  {discoveryCollections[discoveryCollection].picks.map(({ label, prompt }) => (
+                    <button type="button" key={label} onClick={() => ask(prompt)} disabled={loading}>
+                      {label} <span aria-hidden="true">→</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             )}
 
             <form

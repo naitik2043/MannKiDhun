@@ -172,6 +172,7 @@ function AuthPage({ mode, theme, onToggleTheme }) {
                 <input
                   type="checkbox"
                   checked={acceptedTerms}
+                  required
                   onChange={(event) => setAcceptedTerms(event.target.checked)}
                 />
                 <span>I agree to the terms and privacy policy.</span>

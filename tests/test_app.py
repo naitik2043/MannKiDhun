@@ -33,6 +33,11 @@ def detected_face():
     return SimpleNamespace(
         process=lambda _image: SimpleNamespace(detections=[object()])
     )
+def register_test_account(client, **options):
+    payload = options.get("json")
+    if isinstance(payload, dict):
+        options["json"] = {**payload, "accepted_terms": True}
+    return register_test_account(client, **options)
 
 
 class LandmarkFeatureTests(unittest.TestCase):
@@ -326,8 +331,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_account_creation_login_and_logout(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        registration = client.post(
-            "/api/auth/register",
+        registration = register_test_account(
+            client,
             json={"name": "Test Listener", "email": email, "password": "test-pass-123"},
         )
 
@@ -352,8 +357,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_login_limits_repeated_failed_attempts_and_clears_on_success(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Rate Limited Listener", "email": email, "password": "test-pass-123"},
         )
 
@@ -396,8 +401,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_browser_mutation_rejects_untrusted_origin(self):
         client = mood_app.app.test_client()
-        response = client.post(
-            "/api/auth/register",
+        response = register_test_account(
+            client,
             json={
                 "name": "Origin Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -413,8 +418,8 @@ class ApiRouteTests(unittest.TestCase):
         client.get("/healthz")
         csrf_cookie = client.get_cookie("mannkidhun_csrf")
         self.assertIsNotNone(csrf_cookie)
-        response = client.post(
-            "/api/auth/register",
+        response = register_test_account(
+            client,
             json={
                 "name": "Same Origin Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -438,22 +443,22 @@ class ApiRouteTests(unittest.TestCase):
             "password": "test-pass-123",
         }
 
-        missing = client.post(
-            "/api/auth/register",
+        missing = register_test_account(
+            client,
             json=payload,
             headers={"Origin": "http://localhost"},
         )
         self.assertEqual(missing.status_code, 403)
 
-        invalid = client.post(
-            "/api/auth/register",
+        invalid = register_test_account(
+            client,
             json=payload,
             headers={"Origin": "http://localhost", "X-CSRF-Token": "wrong-token"},
         )
         self.assertEqual(invalid.status_code, 403)
 
-        valid = client.post(
-            "/api/auth/register",
+        valid = register_test_account(
+            client,
             json=payload,
             headers={"Origin": "http://localhost", "X-CSRF-Token": csrf_cookie.value},
         )
@@ -472,8 +477,8 @@ class ApiRouteTests(unittest.TestCase):
         self.assertEqual(unauthorized.status_code, 401)
 
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Test Listener", "email": email, "password": "test-pass-123"},
         )
         updated_email = f"{uuid.uuid4().hex}@example.com"
@@ -508,8 +513,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_profile_rejects_wrong_current_password(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Test Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -529,8 +534,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_profile_avatar_upload_is_persisted_private_and_removable(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Photo Listener", "email": email, "password": "test-pass-123"},
         )
         image_buffer = io.BytesIO()
@@ -572,8 +577,8 @@ class ApiRouteTests(unittest.TestCase):
         photo.close()
 
         other_client = mood_app.app.test_client()
-        other_client.post(
-            "/api/auth/register",
+        register_test_account(
+            other_client,
             json={
                 "name": "Another Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -590,8 +595,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_profile_avatar_rejects_invalid_and_oversized_uploads(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Photo Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -634,8 +639,8 @@ class ApiRouteTests(unittest.TestCase):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
         self.assertEqual(
-            client.post(
-                "/api/auth/register",
+            register_test_account(
+                client,
                 json={"name": "Preference Listener", "email": email, "password": "test-pass-123"},
             ).status_code,
             201,
@@ -664,8 +669,8 @@ class ApiRouteTests(unittest.TestCase):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
         self.assertEqual(
-            client.post(
-                "/api/auth/register",
+            register_test_account(
+                client,
                 json={"name": "Onboarding Listener", "email": email, "password": "test-pass-123"},
             ).status_code,
             201,
@@ -694,15 +699,15 @@ class ApiRouteTests(unittest.TestCase):
             {"name": "Listener", "email": "valid@example.com", "password": "short"},
         ):
             with self.subTest(payload=payload):
-                response = client.post("/api/auth/register", json=payload)
+                response = register_test_account(client, json=payload)
                 self.assertEqual(response.status_code, 400)
 
     def test_registration_rejects_duplicate_email(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
         payload = {"name": "Test Listener", "email": email, "password": "test-pass-123"}
-        self.assertEqual(client.post("/api/auth/register", json=payload).status_code, 201)
-        self.assertEqual(client.post("/api/auth/register", json=payload).status_code, 409)
+        self.assertEqual(register_test_account(client, json=payload).status_code, 201)
+        self.assertEqual(register_test_account(client, json=payload).status_code, 409)
 
     def test_assistant_requires_authentication_and_recommends_catalogue_tracks(self):
         client = mood_app.app.test_client()
@@ -717,8 +722,8 @@ class ApiRouteTests(unittest.TestCase):
         mood_app.create_music_catalogue(str(mood_app.AUTH_DATABASE))
         email = f"{uuid.uuid4().hex}@example.com"
         self.assertEqual(
-            client.post(
-                "/api/auth/register",
+            register_test_account(
+                client,
                 json={"name": "Assistant Listener", "email": email, "password": "test-pass-123"},
             ).status_code,
             201,
@@ -753,8 +758,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_assistant_rejects_invalid_personalisation_options(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Assistant Listener", "email": email, "password": "test-pass-123"},
         )
         response = client.post(
@@ -767,8 +772,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_password_reset_does_not_expose_a_reset_token(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Reset Listener", "email": email, "password": "test-pass-123"},
         )
 
@@ -786,8 +791,8 @@ class ApiRouteTests(unittest.TestCase):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
         self.assertEqual(
-            client.post(
-                "/api/auth/register",
+            register_test_account(
+                client,
                 json={"name": "Delete Listener", "email": email, "password": "test-pass-123"},
             ).status_code,
             201,
@@ -821,8 +826,8 @@ class ApiRouteTests(unittest.TestCase):
         self.assertEqual(client.get("/api/v1/users/me/mood-journal").status_code, 401)
 
         first_email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Journal Owner", "email": first_email, "password": "test-pass-123"},
         )
         created = client.post(
@@ -840,8 +845,8 @@ class ApiRouteTests(unittest.TestCase):
         self.assertEqual(journal.json["mood_summary"][0], {"mood": "relaxed", "entries": 1})
 
         second_client = mood_app.app.test_client()
-        second_client.post(
-            "/api/auth/register",
+        register_test_account(
+            second_client,
             json={
                 "name": "Another Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -858,8 +863,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_music_dna_requires_opt_in_and_preserves_consent(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        registration = client.post(
-            "/api/auth/register",
+        registration = register_test_account(
+            client,
             json={"name": "DNA Listener", "email": email, "password": "test-pass-123"},
         )
         self.assertEqual(registration.status_code, 201)
@@ -889,8 +894,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_music_dna_reset_clears_history_but_preserves_saved_songs_and_preferences(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "DNA Reset Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -936,8 +941,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_adaptive_session_saves_recommendation_queue(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Session Listener", "email": email, "password": "test-pass-123"},
         )
         response = client.post(
@@ -959,8 +964,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_change_mode_builds_a_three_stage_mood_journey(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Transition Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -988,8 +993,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_adaptive_session_feedback_updates_remaining_queue(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Feedback Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1021,8 +1026,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_adaptive_session_feedback_respects_history_consent(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Consent Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1054,8 +1059,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_adaptive_session_feedback_rejects_invalid_position(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Invalid Position Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1083,8 +1088,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_listening_room_invites_sync_shared_playlist_state(self):
         owner = mood_app.app.test_client()
-        owner.post(
-            "/api/auth/register",
+        register_test_account(
+            owner,
             json={
                 "name": "Room Owner",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1105,8 +1110,8 @@ class ApiRouteTests(unittest.TestCase):
         self.assertEqual(created.status_code, 201)
         token = created.json["room_token"]
         guest = mood_app.app.test_client()
-        guest.post(
-            "/api/auth/register",
+        register_test_account(
+            guest,
             json={
                 "name": "Room Guest",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1137,8 +1142,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_playlist_invites_allow_editor_collaboration_and_revoke_access(self):
         owner = mood_app.app.test_client()
-        owner.post(
-            "/api/auth/register",
+        register_test_account(
+            owner,
             json={
                 "name": "Playlist Owner",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1163,8 +1168,8 @@ class ApiRouteTests(unittest.TestCase):
         token = invite_url.split("invite_token=", 1)[1]
 
         editor = mood_app.app.test_client()
-        editor.post(
-            "/api/auth/register",
+        register_test_account(
+            editor,
             json={
                 "name": "Playlist Editor",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1210,8 +1215,8 @@ class ApiRouteTests(unittest.TestCase):
             200,
         )
         another_listener = mood_app.app.test_client()
-        another_listener.post(
-            "/api/auth/register",
+        register_test_account(
+            another_listener,
             json={
                 "name": "Late Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1228,8 +1233,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_playlist_owner_can_change_or_remove_collaborator_roles(self):
         owner = mood_app.app.test_client()
-        owner.post(
-            "/api/auth/register",
+        register_test_account(
+            owner,
             json={
                 "name": "Mix Owner",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1246,8 +1251,8 @@ class ApiRouteTests(unittest.TestCase):
         token = invite.json["invite_url"].split("invite_token=", 1)[1]
 
         collaborator = mood_app.app.test_client()
-        collaborator.post(
-            "/api/auth/register",
+        register_test_account(
+            collaborator,
             json={
                 "name": "Team Editor",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1282,8 +1287,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_new_product_endpoints_reject_malformed_mode_and_invite_roles(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Validation Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1318,8 +1323,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_viewer_playlist_invite_does_not_grant_edit_access(self):
         owner = mood_app.app.test_client()
-        owner.post(
-            "/api/auth/register",
+        register_test_account(
+            owner,
             json={
                 "name": "Playlist Owner",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1338,8 +1343,8 @@ class ApiRouteTests(unittest.TestCase):
         token = invite.json["invite_url"].split("invite_token=", 1)[1]
 
         viewer = mood_app.app.test_client()
-        viewer.post(
-            "/api/auth/register",
+        register_test_account(
+            viewer,
             json={
                 "name": "Playlist Viewer",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1365,8 +1370,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_public_playlist_directory_lists_only_shared_playlists(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Community Listener",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1384,8 +1389,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_public_playlist_endpoint_exposes_only_public_playlists(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Playlist Owner", "email": email, "password": "test-pass-123"},
         )
         private = client.post("/api/v1/playlists", json={"name": "Private mix"})
@@ -1403,8 +1408,8 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_playlist_refinement_can_remove_and_reorder_tracks_by_instruction(self):
         client = mood_app.app.test_client()
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={
                 "name": "Playlist Editor",
                 "email": f"{uuid.uuid4().hex}@example.com",
@@ -1450,8 +1455,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_playlist_refinement_adds_catalogue_tracks_matching_the_request(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Playlist Editor", "email": email, "password": "test-pass-123"},
         )
         playlist = client.post("/api/v1/playlists", json={"name": "Evening mix"}).json["playlist"]
@@ -1466,8 +1471,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_assistant_change_mode_uses_the_selected_target_mood(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Mood Listener", "email": email, "password": "test-pass-123"},
         )
         extracted = {
@@ -1502,8 +1507,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_assistant_uses_explicit_listening_context_for_ranking(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Context Listener", "email": email, "password": "test-pass-123"},
         )
         extracted = {"mood": None, "genre": None, "language": None, "artist": None, "context": None}
@@ -1532,8 +1537,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_assistant_rejects_unsupported_listening_context(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Context Listener", "email": email, "password": "test-pass-123"},
         )
         extracted = {"mood": None, "genre": None, "language": None, "artist": None, "context": None}
@@ -1549,8 +1554,8 @@ class ApiRouteTests(unittest.TestCase):
     def test_adaptive_session_passes_selected_context_to_recommendations(self):
         client = mood_app.app.test_client()
         email = f"{uuid.uuid4().hex}@example.com"
-        client.post(
-            "/api/auth/register",
+        register_test_account(
+            client,
             json={"name": "Session Listener", "email": email, "password": "test-pass-123"},
         )
         recommendations = [{"id": 1, "title": "A catalogue track"}]

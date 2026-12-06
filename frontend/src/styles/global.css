@@ -2352,6 +2352,58 @@ html[data-theme="dark"] .header-signout {
   padding: 0 20px 16px;
 }
 
+.assistant-discover-start {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 4px;
+}
+
+.assistant-discover-copy h2 {
+  margin: 0;
+  color: #f5f2fa;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.assistant-discover-copy p {
+  margin: 4px 0 0;
+  color: #aaa4b4;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.assistant-discover-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.assistant-discover-tabs button {
+  min-height: 32px;
+  padding: 6px 11px;
+  color: #cbc6d4;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.assistant-discover-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: rgb(118 87 232 / 27%);
+  border-color: rgb(195 174 255 / 48%);
+}
+
+.assistant-discover-tabs button:focus-visible,
+.assistant-prompts button:focus-visible {
+  outline: 2px solid #c3aeff;
+  outline-offset: 2px;
+}
+
 .assistant-prompts button {
   min-height: 32px;
   color: #d4cedf;
@@ -2464,6 +2516,11 @@ html[data-theme="dark"] .header-signout {
   }
 
   .assistant-prompts {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .assistant-discover-start {
     padding-right: 13px;
     padding-left: 13px;
   }
@@ -2798,6 +2855,25 @@ html[data-theme="light"] .assistant-prompts button {
   color: #4b3698;
   background: #f3efff;
   border-color: rgb(103 72 214 / 22%);
+}
+
+html[data-theme="light"] .assistant-discover-copy h2 {
+  color: #29243b;
+}
+
+html[data-theme="light"] .assistant-discover-copy p {
+  color: #6d6878;
+}
+
+html[data-theme="light"] .assistant-discover-tabs button {
+  color: #5f596b;
+  border-color: #d8d3e2;
+}
+
+html[data-theme="light"] .assistant-discover-tabs button[aria-pressed="true"] {
+  color: #49358f;
+  background: #eee8ff;
+  border-color: #aa98e9;
 }
 
 html[data-theme="light"] .assistant-clear {

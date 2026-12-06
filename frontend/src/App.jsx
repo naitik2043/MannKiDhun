@@ -76,7 +76,10 @@ function MoodExperience({ user, theme, toggleTheme }) {
               }}
               onConfirmMood={confirmDetectedMood}
               onExploreWithAssistant={() => {
-                window.location.assign("/assistant?mood=" + encodeURIComponent(mood));
+                const destination = isMoodConfirmed && mood
+                  ? "/assistant?mood=" + encodeURIComponent(mood)
+                  : "/assistant";
+                window.location.assign(destination);
               }}
               mood={mood}
               isMoodConfirmed={isMoodConfirmed}

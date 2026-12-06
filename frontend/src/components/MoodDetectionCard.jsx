@@ -228,15 +228,13 @@ function MoodDetectionCard({
           </button>
         </div>
       </div>
-      {isMoodConfirmed && mood && (
-        <button
-          className="camera-action-button mt-3"
-          type="button"
-          onClick={onExploreWithAssistant}
-        >
-          Explore with Music Assistant →
-        </button>
-      )}
+      <button
+        className="camera-action-button mt-3"
+        type="button"
+        onClick={onExploreWithAssistant}
+      >
+        {isMoodConfirmed && mood ? "Explore with this vibe →" : "Explore the catalogue →"}
+      </button>
     </article>
   );
 }

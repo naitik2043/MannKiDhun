@@ -797,7 +797,7 @@ def register():
     email = payload.get("email")
     password = payload.get("password", "")
     confirm_password = payload.get("confirm_password", password)
-    accepted_terms = payload.get("accepted_terms", payload.get("terms_accepted", True))
+    accepted_terms = payload.get("accepted_terms", payload.get("terms_accepted", False))
 
     if not isinstance(name, str) or not 1 <= len(name.strip()) <= 64:
         return jsonify({"error": "Enter your full name."}), 400

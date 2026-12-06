@@ -33,9 +33,7 @@ This audit maps the 17 requested upgrades to the current main branch. "Implement
 ## Recommended next priorities
 
 1. Persistent storage, backups, and restore drills before real user data is collected.
-2. A synchronizer-token CSRF design, a shared rate-limit store, and reviewed proxy / origin configuration.
-3. Ranking evaluation with a labeled listener-feedback set and metrics such as NDCG@K, Recall@K, catalogue coverage, and artist diversity.
-4. Ranking evaluation with listener-feedback metrics such as NDCG@K, Recall@K, catalogue coverage, and artist diversity.
-5. Deeper, independently verified regional catalogue coverage and richer track metadata.
-6. WebSocket-based group presence and more precise synchronization; current rooms use polling.
-7. Broader natural-language playlist editing, queue shuffle, and background playback where provider / browser policies permit.
+2. A shared rate-limit store, reviewed proxy / origin configuration, and a restrictive Content Security Policy.
+3. Deeper, independently verified regional catalogue coverage and richer track metadata.
+4. WebSocket-based group presence and more precise synchronization; current rooms use polling.
+5. Broader natural-language playlist editing, queue shuffle, and background playback where provider / browser policies permit.
