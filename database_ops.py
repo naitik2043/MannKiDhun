@@ -10,12 +10,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+def _readonly_database_uri(database_path):
+    return f"{Path(database_path).resolve().as_uri()}?mode=ro"
+
+
 def verify_database(database_path):
     path = Path(database_path)
     if not path.is_file():
         return {"ok": False, "integrity": "missing", "foreign_key_violations": []}
     try:
-        with closing(sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True, timeout=10)) as connection:
+        with closing(sqlite3.connect(_readonly_database_uri(path), uri=True, timeout=10)) as connection:
             integrity_rows = connection.execute("PRAGMA integrity_check").fetchall()
             foreign_key_rows = connection.execute("PRAGMA foreign_key_check").fetchall()
         integrity = integrity_rows[0][0] if integrity_rows else "no result"
@@ -26,7 +30,7 @@ def verify_database(database_path):
 
 
 def _copy_database(source_path, target_path):
-    with closing(sqlite3.connect(f"file:{Path(source_path).resolve()}?mode=ro", uri=True, timeout=10)) as source:
+    with closing(sqlite3.connect(_readonly_database_uri(source_path), uri=True, timeout=10)) as source:
         with closing(sqlite3.connect(target_path, timeout=10)) as target:
             source.backup(target)
             target.commit()

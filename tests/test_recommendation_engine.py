@@ -2,6 +2,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 
 from recommendation_engine import (
     DEFAULT_SONGS,
@@ -74,6 +75,20 @@ class RecommendationEngineTests(unittest.TestCase):
         result = build_hybrid_recommendations(songs, exclude_song_ids=[1], limit=5)
         self.assertEqual([item["id"] for item in result], [2])
 
+    def test_new_artist_filter_excludes_previously_played_artists(self):
+        songs = [
+            {"id": 1, "title": "Known artist track", "artist": "Artist A"},
+            {"id": 2, "title": "New artist track", "artist": "Artist B"},
+        ]
+
+        recommendations = build_hybrid_recommendations(
+            songs,
+            exclude_artist_names=["artist a"],
+            limit=5,
+        )
+
+        self.assertEqual([item["artist"] for item in recommendations], ["Artist B"])
+
     def test_context_is_ignored_when_not_selected(self):
         song = {"id": 1, "title": "Quiet study track", "tags": ["calm", "acoustic"]}
         without_context = build_hybrid_recommendations([song], limit=1)[0]
@@ -134,19 +149,19 @@ class RecommendationEngineTests(unittest.TestCase):
         fd, database_path = tempfile.mkstemp(suffix=".sqlite3")
         os.close(fd)
         try:
-            with sqlite3.connect(database_path) as connection:
+            with closing(sqlite3.connect(database_path)) as connection, connection:
                 connection.execute(
                     "CREATE TABLE user_song_interactions (user_id INTEGER, song_id INTEGER, interaction_type TEXT, source TEXT, position_ms INTEGER, duration_ms INTEGER, created_at TEXT, UNIQUE(user_id, song_id, interaction_type))"
                 )
             record_user_interaction(database_path, 9, 55, "like")
             record_user_interaction(database_path, 9, 55, "skip")
-            with sqlite3.connect(database_path) as connection:
+            with closing(sqlite3.connect(database_path)) as connection:
                 rows = connection.execute(
                     "SELECT interaction_type FROM user_song_interactions WHERE user_id = 9 AND song_id = 55"
                 ).fetchall()
             self.assertEqual(rows, [("skip",)])
             record_user_interaction(database_path, 9, 55, "like")
-            with sqlite3.connect(database_path) as connection:
+            with closing(sqlite3.connect(database_path)) as connection:
                 rows = connection.execute(
                     "SELECT interaction_type FROM user_song_interactions WHERE user_id = 9 AND song_id = 55"
                 ).fetchall()

@@ -120,6 +120,7 @@ describe("AssistantPage", () => {
     fireEvent.change(screen.getByLabelText("Listening context (optional)"), {
       target: { value: "studying" },
     });
+    fireEvent.click(screen.getByLabelText("Discover artists I haven’t played"));
     fireEvent.change(screen.getByLabelText("Your music request"), {
       target: { value: "peaceful music" },
     });
@@ -127,7 +128,10 @@ describe("AssistantPage", () => {
 
     expect(await screen.findByText("Catalogue Track")).toBeTruthy();
     const chatCall = fetchMock.mock.calls.find(([url]) => url === "/api/v1/assistant/chat");
-    expect(JSON.parse(chatCall[1].body)).toMatchObject({ context: "studying" });
+    expect(JSON.parse(chatCall[1].body)).toMatchObject({
+      context: "studying",
+      discover_new_artists: true,
+    });
     fireEvent.change(screen.getByRole("combobox", { name: "Discovery mode" }), { target: { value: "change" } });
     fireEvent.change(screen.getByLabelText("Mood you want to move toward"), { target: { value: "happy" } });
     fireEvent.click(screen.getByRole("button", { name: "Build adaptive session" }));

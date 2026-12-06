@@ -52,6 +52,7 @@ from recommendation_engine import (
     get_saved_songs,
     get_user_playlists,
     get_user_recommendations,
+    get_previously_played_artists,
     record_user_interaction,
     remove_saved_song,
     remove_song_from_playlist,
@@ -1796,7 +1797,12 @@ def assistant_chat():
         return jsonify({"error": "Enter a request between 1 and 500 characters."}), 400
     use_preferences = payload.get("use_preferences", False)
     use_history = payload.get("use_history", False)
-    if type(use_preferences) is not bool or type(use_history) is not bool:
+    discover_new_artists = payload.get("discover_new_artists", False)
+    if (
+        type(use_preferences) is not bool
+        or type(use_history) is not bool
+        or type(discover_new_artists) is not bool
+    ):
         return jsonify({"error": "Personalisation choices must be true or false."}), 400
     previous_intent = payload.get("previous_intent")
     if previous_intent is not None and not isinstance(previous_intent, dict):
@@ -1861,6 +1867,11 @@ def assistant_chat():
         query_filters["vibe"] = vibe
     if mode == "change":
         query_filters["vibe"] = vibe
+    excluded_artists = (
+        get_previously_played_artists(str(AUTH_DATABASE), user["id"])
+        if discover_new_artists
+        else None
+    )
     recommendations = get_user_recommendations(
         str(AUTH_DATABASE),
         user_id=user["id"],
@@ -1871,6 +1882,7 @@ def assistant_chat():
         include_history=use_history,
         query_filters=query_filters,
         context=context,
+        exclude_artist_names=excluded_artists,
     )
     used_fallback = not recommendations and bool(query_filters)
     if used_fallback:
@@ -1883,6 +1895,7 @@ def assistant_chat():
             include_preferences=use_preferences,
             include_history=use_history,
             context=context,
+            exclude_artist_names=excluded_artists,
         )
 
     if recommendations:
@@ -1898,6 +1911,11 @@ def assistant_chat():
             )
         else:
             response_text = "Here are available catalogue tracks for your request."
+    elif discover_new_artists:
+        response_text = (
+            "I couldn’t find any unplayed artists in the current catalogue for that request. "
+            "Try another language or turn off the new-artists filter."
+        )
     else:
         response_text = "I couldn’t find matching tracks in the available catalogue."
 
@@ -1913,6 +1931,7 @@ def assistant_chat():
             "personalisation": {
                 "preferences": use_preferences,
                 "listening_history": use_history,
+                "new_artists_only": discover_new_artists,
             },
         }
     )

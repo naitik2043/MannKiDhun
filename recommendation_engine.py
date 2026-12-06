@@ -329,6 +329,7 @@ def build_hybrid_recommendations(
     query_filters=None,
     context=None,
     exclude_song_ids=None,
+    exclude_artist_names=None,
 ):
     user_preferences = user_preferences or {}
     interaction_history = interaction_history or {}
@@ -341,6 +342,7 @@ def build_hybrid_recommendations(
     listening_styles = {_normalize_text(item) for item in user_preferences.get("listening_styles", [])}
 
     excluded_ids = {str(item) for item in (exclude_song_ids or [])}
+    excluded_artists = {_normalize_text(item) for item in (exclude_artist_names or [])}
     ranked = []
     seen = set()
     for song in songs:
@@ -356,6 +358,8 @@ def build_hybrid_recommendations(
             song_genres.add(_normalize_text(song.get("genre")))
         song_language = _normalize_text(song.get("language"))
         song_artist = _normalize_text(song.get("artist"))
+        if song_artist and song_artist in excluded_artists:
+            continue
         song_tags = {_normalize_text(item) for item in song.get("tags", [])}
         song_vibes = {_normalize_vibe(item) for item in song.get("vibes", [])}
         song_features = song_tags | song_genres | song_vibes
@@ -552,6 +556,24 @@ def _fetch_interaction_history(connection, user_id):
     return {str(row[0]): float(row[1]) for row in rows}
 
 
+def get_previously_played_artists(database_path, user_id):
+    if user_id is None:
+        return []
+    with closing(_connect_database(database_path)) as connection:
+        rows = connection.execute(
+            """
+            SELECT DISTINCT a.normalized_name
+            FROM user_song_interactions AS interaction
+            JOIN songs AS song ON song.id = interaction.song_id
+            JOIN artists AS a ON a.id = song.artist_id
+            WHERE interaction.user_id = ?
+              AND interaction.interaction_type IN ('play', 'complete', 'listen')
+            """,
+            (user_id,),
+        ).fetchall()
+    return [row[0] for row in rows]
+
+
 def _fetch_user_preferences(connection, user_id):
     if user_id is None:
         return {"genres": [], "languages": [], "artists": [], "listening_styles": [], "selected_vibe": "neutral"}
@@ -618,6 +640,7 @@ def get_user_recommendations(
     query_filters=None,
     context=None,
     exclude_song_ids=None,
+    exclude_artist_names=None,
 ):
     with closing(_connect_database(database_path)) as connection:
         connection.row_factory = sqlite3.Row
@@ -645,6 +668,7 @@ def get_user_recommendations(
             query_filters=query_filters,
             context=context,
             exclude_song_ids=exclude_song_ids,
+            exclude_artist_names=exclude_artist_names,
         )
 
 

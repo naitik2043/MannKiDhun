@@ -52,6 +52,7 @@ function AssistantPage({ user, theme, toggleTheme }) {
   const [lastIntent, setLastIntent] = useState(null);
   const [usePreferences, setUsePreferences] = useState(false);
   const [useHistory, setUseHistory] = useState(false);
+  const [discoverNewArtists, setDiscoverNewArtists] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [playlists, setPlaylists] = useState([]);
@@ -303,6 +304,7 @@ function AssistantPage({ user, theme, toggleTheme }) {
           previous_intent: lastIntent,
           use_preferences: usePreferences,
           use_history: useHistory,
+          discover_new_artists: discoverNewArtists,
           mode,
           current_mood: currentMood || null,
           context: currentContext || null,
@@ -1265,6 +1267,14 @@ function AssistantPage({ user, theme, toggleTheme }) {
                     onChange={(event) => setUseHistory(event.target.checked)}
                   />
                   Use my listening activity
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={discoverNewArtists}
+                    onChange={(event) => setDiscoverNewArtists(event.target.checked)}
+                  />
+                  Discover artists I haven’t played
                 </label>
               </div>
               <p className="assistant-privacy">

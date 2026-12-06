@@ -754,7 +754,11 @@ class ApiRouteTests(unittest.TestCase):
         )
         self.assertEqual(
             response.json["personalisation"],
-            {"preferences": False, "listening_history": False},
+            {
+                "preferences": False,
+                "listening_history": False,
+                "new_artists_only": False,
+            },
         )
 
     def test_assistant_rejects_invalid_personalisation_options(self):
@@ -769,6 +773,12 @@ class ApiRouteTests(unittest.TestCase):
             json={"message": "relaxing music", "use_history": "yes"},
         )
 
+        self.assertEqual(response.status_code, 400)
+
+        response = client.post(
+            "/api/v1/assistant/chat",
+            json={"message": "relaxing music", "discover_new_artists": "yes"},
+        )
         self.assertEqual(response.status_code, 400)
 
     def test_password_reset_does_not_expose_a_reset_token(self):

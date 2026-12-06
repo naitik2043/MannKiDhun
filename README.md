@@ -51,6 +51,7 @@ The product is designed around one principle: **the listener stays in control**.
 | Match, Change, Explore | Match a current mood, follow a three-stage Change journey, or explore outside mood filtering. |
 | Music Assistant | Search the local catalogue using text or browser speech recognition, including supported Hindi and English (India) inputs. |
 | Context-aware discovery | Optionally choose studying, travelling, evening, workout, or sleep. Curated catalogue tags contribute a transparent context-affinity score. |
+| New-artist discovery | Optionally hide artists you have already played. The filter is off by default and checks play history only when you enable it. |
 | Explainable recommendations | Recommendations include catalogue-based reasons. Listeners can respond with Like or Not for me feedback. |
 | Adaptive listening sessions | Build Match, Change, or Explore queues and refresh the remaining session using feedback when history-based personalisation is enabled. |
 | Global music player | App-level YouTube player with queue persistence, seek, previous / next, repeat, and track-end advancement. |
