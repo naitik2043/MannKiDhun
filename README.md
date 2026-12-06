@@ -5,195 +5,111 @@
 </p>
 
 <p align="center">
-  <a href="https://mannkidhun.onrender.com">Live Demo</a> ·
-  <a href="https://mannkidhun.onrender.com/community">Community Playlists</a> ·
+  <a href="https://mannkidhun.onrender.com">Live demo</a> ·
+  <a href="https://mannkidhun.onrender.com/community">Community playlists</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/SECURITY.md">Security</a> ·
   <a href="docs/PRODUCT_ROADMAP.md">Roadmap</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/naitik2043/MannKiDhun/actions/workflows/ci.yml"><img src="https://github.com/naitik2043/MannKiDhun/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/naitik2043/MannKiDhun/actions/workflows/ci.yml"><img src="https://github.com/naitik2043/MannKiDhun/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI workflow status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/naitik2043/MannKiDhun" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18">
-  <img src="https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white" alt="Flask">
-  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white" alt="Flask 3.1">
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6">
 </p>
 
-MannKiDhun is an open-source, mood-aware music discovery application built with **React, Vite, Flask, and SQLite**. It helps listeners explore a curated music catalogue through manual mood check-ins, natural-language discovery, optional expression-based suggestions, personal preferences, and social playlists.
+MannKiDhun is an open-source music-discovery application built with **React, Vite, Flask, and SQLite**. It helps listeners find catalogue tracks through manual mood selection, natural-language requests, optional expression estimates, personal preferences, and shared playlists.
 
-The product is designed around one principle: **the listener stays in control**. Manual mood selection always remains available, camera analysis is optional, and recommendations are explainable catalogue matches rather than claims about a person's true emotional state.
-
----
-
-## Contents
-
-- [Product previews](#product-previews)
-- [Highlights](#highlights)
-- [How recommendations work](#how-recommendations-work)
-- [Application routes](#application-routes)
-- [Technology stack](#technology-stack)
-- [Architecture](#architecture)
-- [Getting started](#getting-started)
-- [Configuration](#configuration)
-- [Quality checks](#quality-checks)
-- [Privacy and responsible use](#privacy-and-responsible-use)
-- [Deployment](#deployment)
-- [Known limitations](#known-limitations)
-- [Project documentation](#project-documentation)
-- [License](#license)
+The listener stays in control: camera access is optional, a detected expression is only a suggestion that must be confirmed, and recommendations come from the available catalogue rather than generated track names or playback links.
 
 ## Product previews
 
 <p align="center">
-  <img src="preview/Discover.png" alt="Discover screen showing the optional camera check-in and music recommendation card" width="49%">
-  <img src="preview/MusicAssistant.png" alt="Music Assistant screen with discovery modes and vibe, moment, and language shortcuts" width="49%">
+  <img src="preview/Discover.png" alt="Discover page with the optional mood check-in and music discovery experience" width="49%">
+  <img src="preview/MusicAssistant.png" alt="Music Assistant with discovery controls and catalogue recommendations" width="49%">
 </p>
+
+<p align="center"><sub>Choose a starting vibe, then explore catalogue-backed suggestions with the Music Assistant.</sub></p>
 
 ## Highlights
 
-| Area | Capabilities |
+| Experience | What it does |
 | --- | --- |
-| Mood discovery | Select a mood manually or optionally request an expression-based suggestion using a short, five-frame check-in. Camera suggestions require user confirmation. |
-| Match, Change, Explore | Match a current mood, follow a three-stage Change journey, or explore outside mood filtering. |
-| Music Assistant | Search the local catalogue using text or browser speech recognition, including supported Hindi and English (India) inputs. |
-| Context-aware discovery | Optionally choose studying, travelling, evening, workout, or sleep. Curated catalogue tags contribute a transparent context-affinity score. |
-| New-artist discovery | Optionally hide artists you have already played. The filter is off by default and checks play history only when you enable it. |
-| Explainable recommendations | Recommendations include catalogue-based reasons. Listeners can respond with Like or Not for me feedback. |
-| Adaptive listening sessions | Build Match, Change, or Explore queues and refresh the remaining session using feedback when history-based personalisation is enabled. |
-| Global music player | App-level YouTube player with queue persistence, seek, previous / next, repeat, and track-end advancement. |
-| Playlists and community | Create playlists, publish selected playlists, browse public collections, and invite collaborators with viewer or editor roles. |
-| Group listening | Create six-hour invite-only listening rooms with participant presence and versioned playback-state polling. |
-| Personal Music DNA | Opt in to a private summary of recurring languages, genres, artists, listening styles, and vibes. |
-| Mood & Music Journal | Add private mood notes and review recent entries. Entries are written by the listener, not inferred from camera data. |
-| Personal library | Save tracks, review listening history, and manage music preferences. |
-| Regional catalogue | Starter catalogue includes Hindi, English, Punjabi, Bengali, Gujarati, Telugu, Tamil, Malayalam, and Marathi tracks. |
+| Mood discovery | Choose a mood manually or request an optional five-frame expression estimate. Confirm or replace an estimate before using it. |
+| Match, Change, Explore | Find tracks for a selected mood, follow a three-stage mood journey, or browse without a mood constraint. Change is a catalogue heuristic, not a psychological model. |
+| Music Assistant | Search the local catalogue with text or browser speech recognition. An optional OpenAI-compatible provider can extract structured intent; local rules are the fallback. |
+| Context and discovery | Browse curated prompts by vibe, moment, or language. Optionally select a listening context or filter out artists in your play history. |
+| Personalisation | Use declared preferences and listening history only through the available controls. Music DNA is a separate, opt-in private summary. |
+| Listening and feedback | Save tracks, respond with Like or Not for me, build adaptive queues, and use the app-level YouTube player. |
+| Playlists and community | Create playlists, publish selected playlists, and invite signed-in collaborators as viewers or editors. |
+| Group listening | Open a six-hour, invite-only room to share playlist playback state and recent participant presence through polling. |
+| Mood journal | Write private mood notes and review recent entries. Journal moods are entered by the listener. |
 
-### How recommendations work
+The starter catalogue includes Hindi, English, Punjabi, Bengali, Gujarati, Telugu, Tamil, Malayalam, and Marathi entries. Assistant language recognition can exceed the catalogue's current coverage; the application should not invent a track to fill a gap.
 
-MannKiDhun combines catalogue information with optional listener-provided signals. Depending on the selected experience, ranking can consider mood or vibe, declared language and genre preferences, artist affinity, explicit feedback, and optional listening context.
+## How recommendations work
 
-Context matching is a **curated metadata heuristic**: a selected context is compared with catalogue tags such as `calm`, `acoustic`, `driving`, `dance`, and `powerful`. It is not an audio-understanding model and does not access location, calendars, activity sensors, heart rate, or wearable data.
+The Music Assistant extracts supported intent such as mood, genre, language, artist, and listening context. The recommendation engine filters and ranks existing catalogue records using their metadata and the options the listener selected. It returns catalogue-backed tracks with short explanations.
 
-The optional Music Assistant can use local rule-based intent parsing. An OpenAI-compatible structured-intent provider can be configured, but it is not required; when no provider is configured or available, local parsing remains the fallback. The provider receives the current text request for intent extraction, not camera frames, session credentials, or listening history.
+Context affinity is based on curated catalogue tags such as `calm`, `acoustic`, `driving`, and `energetic`. It is a transparent ranking heuristic; the application does not infer context from location, calendars, activity sensors, wearables, or audio analysis.
 
-## Application routes
+The optional structured-intent provider receives the current text request for parsing. It does not receive camera frames, session credentials, or saved listening history. Without a configured provider, the Assistant uses local rule-based parsing.
+
+## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Product landing page |
-| `/signup`, `/signin` | Account creation and authentication |
-| `/app`, `/mood-check` | Mood check-in |
-| `/assistant` | Music Assistant, discovery controls, sessions, and playlist tools |
-| `/dashboard` | Preferences, listening history, Music DNA, journal, and personal music data |
+| `/` | Public landing page |
+| `/signup`, `/signin` | Account creation and sign-in |
+| `/app`, `/mood-check` | Mood discovery and optional expression check-in |
+| `/assistant` | Music discovery, adaptive sessions, playlists, and listening rooms |
+| `/dashboard` | Personal preferences, history, Music DNA, and mood journal |
 | `/profile` | Account and profile settings |
 | `/community` | Public playlist directory |
-| `/playlists/<id>` | Read-only public playlist page |
-
-## Technology stack
-
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React 18, JavaScript, Vite 6, Tailwind CSS |
-| Backend | Python 3.11, Flask 3.1, Gunicorn |
-| Database | SQLite with configurable storage directory and versioned migrations |
-| Expression pipeline | MediaPipe Holistic, OpenCV, Keras, TensorFlow |
-| Playback | YouTube IFrame Player API, browser Media Session API where supported |
-| Tests | Python `unittest`, Vitest, Testing Library |
-| Delivery | Render Blueprint, GitHub Actions, CodeQL |
+| `/playlists/<id>` | Read-only page for a public playlist |
 
 ## Architecture
 
-The application follows a browser-client and Flask API architecture. In production, Flask serves the built React application and handles the API; during development, Vite proxies API requests to the local Flask server.
+In production, Flask serves the built React application and handles JSON API requests. During development, Vite serves the frontend and proxies `/api` and `/predict` to Flask. SQLite stores accounts, catalogue records, preferences, activity, playlists, and playback state; profile uploads use the configured data directory.
 
 ```mermaid
-flowchart TB
-    subgraph Client["Listener's browser"]
-        UI["React 18 application"]
-        BrowserAPIs["Browser capabilities<br/>Camera · Web Speech · Media Session"]
-        YouTube["YouTube IFrame player<br/>external playback"]
-        UI --- BrowserAPIs
-        UI --- YouTube
-    end
-
-    subgraph Server["Flask application · app.py"]
-        Routes["Routes and request safeguards<br/>Sessions · validation · security headers"]
-        Assistant["Music Assistant<br/>intent parsing"]
-        Recommender["Recommendation engine<br/>catalogue filtering and ranking"]
-        Expression["Optional expression pipeline<br/>frame validation · MediaPipe / OpenCV<br/>Keras inference · prediction aggregation"]
-        Routes --> Assistant
-        Assistant --> Recommender
-        Routes --> Expression
-    end
-
-    subgraph Persistence["Application storage"]
-        DB[("SQLite database<br/>accounts · catalogue · preferences<br/>playlists · feedback · listening state")]
-        Uploads[("Profile uploads<br/>configured data directory")]
-    end
-
-    Provider["Optional OpenAI-compatible<br/>intent provider"]
-
-    UI -->|"JSON API + session cookie"| Routes
-    Assistant -->|"current text query only"| Provider
-    Recommender <-->|"catalogue and user data"| DB
-    Routes <-->|"account data"| DB
-    Routes --> Uploads
+flowchart LR
+    Browser["React application<br/>Camera · Web Speech · Player"] -->|"Same-origin JSON API<br/>session cookie"| Flask["Flask API<br/>sessions · validation · routes"]
+    Flask --> Assistant["Music Assistant<br/>local rules or optional intent provider"]
+    Assistant --> Engine["Recommendation engine<br/>catalogue filtering and ranking"]
+    Engine <--> SQLite[("SQLite")]
+    Flask --> Model["Optional expression pipeline<br/>frame validation · MediaPipe / OpenCV<br/>Keras inference"]
+    Browser --> YouTube["YouTube IFrame player"]
+    Flask --> Uploads["Profile uploads"]
 ```
 
-### How a recommendation request works
+For request lifecycles and data boundaries, see [System architecture](docs/ARCHITECTURE.md), [Application workflows](docs/WORKFLOWS.md), and [API interaction diagrams](docs/API_INTERACTION.md).
 
-```mermaid
-flowchart TD
-    Start["Listener opens the Music Assistant"] --> Mode["Select Match, Change, or Explore"]
-    Mode --> Inputs["Enter a request or use browser speech input"]
-    Inputs --> Options["Optionally select context and enable preferences or history"]
-    Options --> API["Send authenticated request to Flask"]
-    API --> Parser["Parse mood, language, genre, artist, and context"]
-    Parser --> Provider{"Structured intent provider available?"}
-    Provider -->|"Yes, valid response"| Intent["Validate supported intent fields"]
-    Provider -->|"Not configured, unavailable, or invalid"| Rules["Use local rule-based intent fallback"]
-    Intent --> Rank["Filter and rank existing catalogue tracks"]
-    Rules --> Rank
-    Rank --> Results["Return catalogue-backed recommendations and reasons"]
-    Results --> Player["Play a selected track using the YouTube embed"]
-    Player --> Feedback["Optional Like / Not for me feedback"]
-    Feedback --> Queue["Refresh the remaining session when applicable"]
-```
+### Main implementation areas
 
-The Music Assistant does not invent track names or playback URLs. Recommendations are selected from the catalogue. Listening-history signals are used only when the listener explicitly enables history-based personalisation for the request.
-
-### Detailed diagrams and workflows
-
-See [System architecture](docs/ARCHITECTURE.md) for the component and request-level design, [Application workflows](docs/WORKFLOWS.md) for the product journeys, [Database ER diagram](docs/DATABASE.md#entity-relationship-diagram) for relational data modelling, and [API interaction diagrams](docs/API_INTERACTION.md) for browser-to-backend sequences.
-
-### Important implementation areas
-
-| File or directory | Responsibility |
+| Path | Responsibility |
 | --- | --- |
-| `app.py` | Flask application, authentication, API endpoints, playlist routes, request safeguards, and health check |
-| `recommendation_engine.py` | Catalogue setup, recommendation ranking, feedback, saved tracks, playlists, and listening state |
-| `music_assistant.py` | Rule-based intent parsing and optional structured-intent integration |
-| `database_migrations.py` | Ordered, versioned SQLite schema migrations |
-| `database_ops.py` | Integrity-checked database backup and restore utilities |
-| `model_loader.py` | Emotion-model artifact validation and lazy model loading |
-| `frame_validation.py` | Input-frame quality and image validation |
-| `prediction_aggregation.py` | Multi-frame prediction aggregation and uncertainty handling |
-| `frontend/src/` | React UI, application state, player, camera and voice experiences |
-| `tests/` | Backend and frontend automated tests |
-| `docs/` | Architecture, API, deployment, security, database, catalogue, and product research |
-
-For a deeper component-level explanation, see [Architecture](docs/ARCHITECTURE.md).
+| `app.py` | Flask routes, authentication, request safeguards, and health check |
+| `recommendation_engine.py` | Catalogue, recommendation ranking, feedback, playlists, and playback data |
+| `music_assistant.py` | Local intent parsing and optional structured-intent provider |
+| `database_migrations.py` | Versioned SQLite migrations |
+| `database_ops.py` | Database verification, backup, and restore utilities |
+| `model_loader.py`, `frame_validation.py`, `prediction_aggregation.py` | Model integrity checks, frame validation, and expression-score aggregation |
+| `frontend/src/` | React pages, hooks, player, camera, and speech experiences |
+| `tests/` | Python and frontend automated tests |
+| `docs/` | API, architecture, security, deployment, database, catalogue, and product documentation |
 
 ## Getting started
 
-### Prerequisites
+### Requirements
 
-- Python **3.11**
-- Node.js **20.19+** or **22.12+**
+- Python 3.11
+- Node.js 22 (the CI workflow uses Node.js 22)
 - npm
-- A modern browser
-- `localhost` or HTTPS for browser camera access
+- A modern browser; camera access requires `localhost` or HTTPS
 
 ### 1. Clone the repository
 
@@ -202,9 +118,9 @@ git clone https://github.com/naitik2043/MannKiDhun.git
 cd MannKiDhun
 ```
 
-### 2. Create a Python environment and install dependencies
+### 2. Install dependencies
 
-**Windows PowerShell:**
+**Windows PowerShell**
 
 ```powershell
 $pythonEnv = Join-Path $env:LOCALAPPDATA "mannkidhun-venv"
@@ -214,158 +130,127 @@ py -3.11 -m venv $pythonEnv
 npm ci
 ```
 
-**macOS / Linux:**
+**macOS or Linux**
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 npm ci
 ```
 
 ### 3. Start the Flask backend
 
-**Windows PowerShell:**
+Run from the repository root. Flask serves the built frontend on port `5001` by default.
+
+**Windows PowerShell**
 
 ```powershell
 $pythonEnv = Join-Path $env:LOCALAPPDATA "mannkidhun-venv"
+$env:MANNKIDHUN_ALLOWED_ORIGINS = "http://127.0.0.1:5173,http://localhost:5173"
 & "$pythonEnv\Scripts\python.exe" app.py
 ```
 
-**macOS / Linux** (with the virtual environment activated):
+**macOS or Linux**
 
 ```bash
+export MANNKIDHUN_ALLOWED_ORIGINS="http://127.0.0.1:5173,http://localhost:5173"
 python app.py
 ```
 
-### 4. Start the Vite development server
+### 4. Start the frontend
 
-Open a second terminal at the repository root:
+Open a second terminal in the repository root:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://127.0.0.1:5173`). The Vite server proxies `/api` and `/predict` to Flask at `http://127.0.0.1:5001`.
-
-When the frontend origin differs from the Flask host, configure the development origin in the backend environment:
-
-```text
-MANNKIDHUN_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
-
-Create an account at `/signup`, then explore mood check-in, Assistant, playlists, and the personal dashboard.
+Open the local URL printed by Vite, usually `http://127.0.0.1:5173`, then create an account. Vite proxies API and expression requests to Flask at `http://127.0.0.1:5001`.
 
 ## Configuration
 
-The repository includes [.env.example](.env.example) as a reference. **Flask does not load the `.env` file automatically.** Set variables in your shell or deployment platform.
+Use [.env.example](.env.example) as a reference. The application does **not** load `.env` automatically; configure values in the shell or hosting environment.
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `MANNKIDHUN_SECRET_KEY` | Production | Stable secret used to sign Flask sessions. Set a strong, private value for every deployed environment. |
-| `MANNKIDHUN_COOKIE_SECURE` | Production HTTPS | Set to `1` to enable Secure session cookies when served over HTTPS. |
-| `MANNKIDHUN_ALLOWED_ORIGINS` | When needed | Comma-separated browser origins allowed in addition to the request host. Useful for local Vite development. |
-| `MANNKIDHUN_DATA_DIR` | Optional | Directory for the SQLite database and profile uploads. Defaults to the repository's `instance/` directory. |
-| `AI_ASSISTANT_API_KEY` | Optional | API key for an OpenAI-compatible intent provider. Leave unset to use local intent rules. |
-| `AI_ASSISTANT_API_URL` | Optional | HTTPS endpoint for the optional intent provider. |
-| `AI_ASSISTANT_MODEL` | Optional | Model identifier sent to the configured provider. |
+| Variable | Purpose |
+| --- | --- |
+| `MANNKIDHUN_SECRET_KEY` | Stable, private Flask session-signing secret. Set this in production. |
+| `MANNKIDHUN_COOKIE_SECURE` | Set to `1` when served over HTTPS to enable Secure session cookies. |
+| `MANNKIDHUN_ALLOWED_ORIGINS` | Additional browser origins allowed for API mutations; used for local Vite development. |
+| `MANNKIDHUN_DATA_DIR` | Directory for the SQLite database and profile uploads; defaults to `instance/`. |
+| `AI_ASSISTANT_API_KEY` | Optional provider key. Leave unset to use local intent rules. |
+| `AI_ASSISTANT_API_URL` | Optional HTTPS endpoint for an OpenAI-compatible chat-completions API. |
+| `AI_ASSISTANT_MODEL` | Model identifier sent to the configured provider. |
 
-Do not commit secrets, production credentials, database files, or user uploads.
+Never commit secrets, provider credentials, local databases, backups containing user data, or profile uploads.
 
 ## Quality checks
 
-Run these checks from the repository root.
-
-### Frontend production build
+Run from the repository root.
 
 ```bash
 npm run build
-```
-
-### Frontend tests
-
-```bash
 npm test
 ```
 
-### Backend tests
-
-**Windows PowerShell:**
-
-```powershell
-$pythonEnv = Join-Path $env:LOCALAPPDATA "mannkidhun-venv"
-& "$pythonEnv\Scripts\python.exe" -m unittest discover -s tests
-```
-
-**macOS / Linux** (with the virtual environment activated):
+Run backend tests with the project's Python environment:
 
 ```bash
 python -m unittest discover -s tests
 ```
 
-GitHub Actions runs the frontend build and both test suites for pushes and pull requests. A passing CI workflow validates the configured checks for that commit; it does not independently verify the health of the live Render deployment.
+GitHub Actions runs the frontend build and both test suites on pushes and pull requests. The separate CodeQL workflow performs static analysis. Passing CI does not verify that a Render deployment completed or that the live application works end to end.
 
 ## Privacy and responsible use
 
-- **Camera is optional.** The listener must explicitly start the expression check. Manual mood selection is always available.
-- **Temporary frame processing.** The expression check sends five frames for analysis. The endpoint processes them in memory and does not write the frames to disk.
-- **No emotional diagnosis.** Expression classes are not calibrated probabilities and do not establish a person's actual feelings. The model has not been established as reliable through a labeled, subject-separated evaluation dataset.
-- **Confirmation before use.** An expression estimate must be explicitly confirmed before it can guide a mood-based suggestion; a manual choice can override it.
-- **Private journal.** Mood journal entries are manually written and account-scoped.
-- **Opt-in personalisation.** Music DNA is disabled until enabled by the listener. Listening-history personalisation is used when the listener enables it for a request.
-- **Controlled sharing.** Public playlist publication is opt-in. Public playlists are read-only to visitors; private collaboration uses time-limited viewer or editor invitations.
-- **Limited provider data.** When configured, the optional intent provider receives only the current text request, not camera frames, session credentials, or saved listening history.
+- **Camera access is optional.** The listener starts it explicitly; manual mood selection remains available.
+- **Frames are temporary.** The expression check sends five frames to the API for analysis. The endpoint processes them in request memory and does not write them to disk.
+- **An estimate is not a feeling measurement.** Scores are not calibrated probabilities, and the model has not been established as reliable through a labeled, subject-separated evaluation dataset. Confirm an estimate before using it; choose another mood at any time.
+- **Personalisation has separate controls.** Music DNA is off until enabled. History-based ranking is request-specific. The optional new-artist filter is also off by default and uses prior play activity only to exclude artists.
+- **Journal entries are manual and private.** Camera estimates and assistant conversations are not written to the journal.
+- **Sharing is explicit.** Public playlists are read-only to visitors. Private collaboration requires a time-limited viewer or editor invitation.
+- **Provider data is limited.** If configured, the intent provider receives the current text request, not camera frames, session credentials, or saved listening history.
 
-Facial-expression estimates should not be used to infer a person's actual feelings or for health, employment, educational, or other consequential decisions. See [Security and privacy](docs/SECURITY.md) for implementation safeguards and remaining hardening work.
+Do not use facial-expression estimates for health, employment, education, or other consequential decisions. See [Security and privacy](docs/SECURITY.md) for safeguards and remaining hardening work.
 
 ## Deployment
 
-The repository contains a [Render Blueprint](render.yaml) that installs dependencies, builds the frontend, runs Flask through Gunicorn, and exposes `/healthz` as its health check. The included Blueprint uses Render's **Free** web-service plan and should be treated as a demo deployment.
+The repository includes a [Render Blueprint](render.yaml) that builds the frontend, starts Flask through Gunicorn, and checks `/healthz`. It is configured for the **Free** web-service plan and automatic deploys from `main`.
 
-> **Persistence warning:** the Free Render service has an ephemeral filesystem. Local SQLite data, accounts, playlists, preferences, journal entries, and uploaded profile photos can be lost after restarts or redeploys. Do not use this configuration as durable user-data storage.
+> **Data durability:** Render's Free service has an ephemeral filesystem. SQLite data and profile uploads may be lost after restarts or redeploys. Treat the included deployment as a demo, not durable storage for user data.
 
-For a persistent, single-instance SQLite deployment on Render:
+For a persistent, single-instance SQLite deployment, use a plan with a persistent disk, mount it at `/var/data`, and set `MANNKIDHUN_DATA_DIR=/var/data`. Keep a stable `MANNKIDHUN_SECRET_KEY`, enable secure cookies behind HTTPS, and verify persistence with a controlled restart and a tested backup/restore procedure.
 
-1. Use a paid web-service plan that supports a persistent disk.
-2. Attach a disk mounted at `/var/data`.
-3. Set `MANNKIDHUN_DATA_DIR=/var/data`.
-4. Keep a stable `MANNKIDHUN_SECRET_KEY` and enable secure cookies behind HTTPS.
-5. Verify `/healthz`, then test persistence through a controlled restart.
-6. Back up the database and rehearse a restore before storing important user data.
+SQLite is intended for one application instance. A larger or multi-instance deployment needs a managed database, shared file storage, distributed rate limiting, monitoring, encrypted off-site backups, and restore drills. See [Deployment and operations](docs/DEPLOYMENT.md) and [Database operations](docs/DATABASE.md).
 
-The configurable data directory stores both `moodwave.sqlite3` and `profile_uploads/`. SQLite is intended for a single application instance here; larger or multi-instance deployments need a managed database, object storage, shared rate limiting, monitoring, encrypted off-site backups, and tested restore procedures.
+## Current limitations
 
-See [Deployment and operations](docs/DEPLOYMENT.md) and [Database operations](docs/DATABASE.md).
+- The catalogue is a curated starter dataset, not a complete or licensed streaming catalogue. Playback uses external YouTube embeds or links; MannKiDhun does not host or sublicense recordings.
+- Context ranking uses curated tags, not audio-feature extraction or sensor data.
+- Playback, embedding, and autoplay depend on YouTube and browser policies. Continuous playback cannot be guaranteed across refreshes or external navigation.
+- Group listening shares playback state and presence through polling; it is not WebSocket-based or sample-accurate audio synchronisation.
+- Speech input and read-aloud depend on browser speech APIs and vary by browser.
+- Catalogue coverage differs by language. Intent recognition does not guarantee a matching catalogue track.
+- Password-reset and verification email delivery are not configured, so normal email-based recovery is unavailable.
+- Login and Assistant rate limits are process-local and are not shared across workers or hosts.
+- Requests without both `Origin` and `Referer` are still allowed for trusted non-browser or legacy clients; browser mutation requests use origin and CSRF checks.
+- Backups are manual; scheduled off-site retention and recurring restore drills are not configured.
 
-## Known limitations
+## Documentation
 
-- The music catalogue is a curated starter dataset, not a complete licensed streaming catalogue. Playback uses external provider embeds or links; MannKiDhun does not host or sublicense recordings.
-- Context matching uses manually curated tags, not a validated audio-feature model for tempo, energy, valence, or era.
-- Playback availability, autoplay, and embedding depend on YouTube and browser restrictions. A browser refresh or external navigation interrupts continuous playback.
-- Group listening synchronises playlist playback state and recent presence through polling with version checks. It is not WebSocket-based and does not guarantee sample-accurate audio synchronisation.
-- Voice features depend on browser speech APIs and are not available in every browser.
-- Catalogue coverage varies by language. Assistant language recognition does not imply that a matching track is already in the catalogue.
-- Password-reset and verification email delivery are not configured, so normal email-based account recovery is not available.
-- Login and assistant rate limits are process-local. They are bounded in memory but are not shared across workers or hosts; distributed rate limiting is required before scaling.
-- Browser mutation requests use an origin allowlist and synchronizer-token CSRF checks. Requests omitting both Origin and Referer remain permitted for trusted non-browser / legacy compatibility.
-- Scheduled off-site backups, automatic backup retention, and recurring restore drills are not configured.
-
-## Project documentation
-
-| Document | Description |
+| Guide | Contents |
 | --- | --- |
-| [Architecture](docs/ARCHITECTURE.md) | Runtime components and key application flows |
-| [Application workflows](docs/WORKFLOWS.md) | Mermaid flowcharts for recommendations, mood check-in, playlists, and group listening |
-| [API documentation](docs/API_DOCUMENTATION.md) | Backend endpoints and API behaviour |
-| [API interaction diagrams](docs/API_INTERACTION.md) | Request lifecycle, authentication, service calls, and API sequence diagrams |
-| [Security](docs/SECURITY.md) | Implemented safeguards and production hardening gaps |
-| [Deployment](docs/DEPLOYMENT.md) | Render setup, environment configuration, and operations |
-| [Database](docs/DATABASE.md) | Schema, migrations, backups, and restore procedures |
-| [Database ER diagram](docs/DATABASE.md#entity-relationship-diagram) | Entity relationships, keys, and storage model |
-| [Catalogue sources](docs/CATALOGUE_SOURCES.md) | Sources used for curated catalogue entries |
-| [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md) | Market context and product differentiation |
-| [Upgrade status](docs/UPGRADE_STATUS.md) | Implementation audit and evidence |
+| [Architecture](docs/ARCHITECTURE.md) | Components, request lifecycle, data boundaries, and operating limits |
+| [Application workflows](docs/WORKFLOWS.md) | Discovery, mood check-in, playlists, and group listening journeys |
+| [API reference](docs/API_DOCUMENTATION.md) | Routes, payloads, and endpoint behaviour |
+| [API interaction diagrams](docs/API_INTERACTION.md) | Authentication, request sequences, and endpoint groups |
+| [Security and privacy](docs/SECURITY.md) | Safeguards, data handling, and production gaps |
+| [Deployment and operations](docs/DEPLOYMENT.md) | Render setup, local development, configuration, and health checks |
+| [Database operations](docs/DATABASE.md) | Schema, relationships, migrations, backups, and restore |
+| [Catalogue sources](docs/CATALOGUE_SOURCES.md) | Selected track-source references and catalogue guidance |
+| [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md) | Product positioning and adjacent categories |
+| [Upgrade status](docs/UPGRADE_STATUS.md) | Implementation status and boundaries |
 | [Product roadmap](docs/PRODUCT_ROADMAP.md) | Shipped capabilities and planned work |
 
 ## License
@@ -373,3 +258,4 @@ See [Deployment and operations](docs/DEPLOYMENT.md) and [Database operations](do
 MannKiDhun is distributed under the [MIT License](LICENSE).
 
 Copyright (c) 2026 Naitik Gupta.
+
