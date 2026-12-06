@@ -29,6 +29,7 @@ The product is designed around one principle: **the listener stays in control**.
 
 ## Contents
 
+- [Product previews](#product-previews)
 - [Highlights](#highlights)
 - [How recommendations work](#how-recommendations-work)
 - [Application routes](#application-routes)
@@ -42,6 +43,13 @@ The product is designed around one principle: **the listener stays in control**.
 - [Known limitations](#known-limitations)
 - [Project documentation](#project-documentation)
 - [License](#license)
+
+## Product previews
+
+<p align="center">
+  <img src="preview/Discover.png" alt="Discover screen showing the optional camera check-in and music recommendation card" width="49%">
+  <img src="preview/MusicAssistant.png" alt="Music Assistant screen with discovery modes and vibe, moment, and language shortcuts" width="49%">
+</p>
 
 ## Highlights
 
