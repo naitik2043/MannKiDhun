@@ -33,11 +33,13 @@ def detected_face():
     return SimpleNamespace(
         process=lambda _image: SimpleNamespace(detections=[object()])
     )
+
+
 def register_test_account(client, **options):
     payload = options.get("json")
     if isinstance(payload, dict):
         options["json"] = {**payload, "accepted_terms": True}
-    return register_test_account(client, **options)
+    return client.post("/api/auth/register", **options)
 
 
 class LandmarkFeatureTests(unittest.TestCase):
