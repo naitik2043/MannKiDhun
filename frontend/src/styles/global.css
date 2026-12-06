@@ -4181,3 +4181,234 @@ html[data-theme="dark"] .mobile-menu-toggle > span {
 .assistant-room-participants {
   justify-content: flex-start;
 }
+
+/* Keep the dense assistant and dashboard controls readable in light mode. */
+html[data-theme="light"] .assistant-panel {
+  color: var(--text-primary);
+  background: var(--surface);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .assistant-toolbar,
+html[data-theme="light"] .assistant-playlist-tools {
+  color: var(--text-primary);
+  background: #fbfaff;
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .assistant-clear,
+html[data-theme="light"] .assistant-track-actions button,
+html[data-theme="light"] .assistant-composer button,
+html[data-theme="light"] .assistant-prompts button,
+html[data-theme="light"] .assistant-collaborator-list button,
+html[data-theme="light"] .assistant-read-aloud,
+html[data-theme="light"] .assistant-session-player button {
+  color: #5639b5;
+  background: #f1edff;
+  border-color: #dcd2fb;
+}
+
+html[data-theme="light"] .assistant-clear:hover,
+html[data-theme="light"] .assistant-track-actions button:hover:not(:disabled),
+html[data-theme="light"] .assistant-prompts button:hover:not(:disabled),
+html[data-theme="light"] .assistant-collaborator-list button:hover:not(:disabled),
+html[data-theme="light"] .assistant-read-aloud:hover,
+html[data-theme="light"] .assistant-session-player button:hover {
+  color: #432a9f;
+  background: #e8e0ff;
+  border-color: #c7b7f7;
+}
+
+html[data-theme="light"] .assistant-composer button:not(:disabled) {
+  color: #fff;
+  background: #6748d6;
+  border-color: #6748d6;
+}
+
+html[data-theme="light"] .assistant-composer button:hover:not(:disabled) {
+  background: #5336bd;
+  border-color: #5336bd;
+}
+
+html[data-theme="light"] .assistant-discovery-controls,
+html[data-theme="light"] .assistant-playlist-tools,
+html[data-theme="light"] .assistant-composer {
+  color: var(--text-primary);
+  background: #f7f5fb;
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .assistant-discovery-controls label,
+html[data-theme="light"] .assistant-refine-playlist label,
+html[data-theme="light"] .assistant-voice-controls label,
+html[data-theme="light"] .assistant-input-label,
+html[data-theme="light"] .assistant-controls label,
+html[data-theme="light"] .assistant-playlist-row,
+html[data-theme="light"] .assistant-invite-role,
+html[data-theme="light"] .dashboard-journal-form label {
+  color: #514b63;
+}
+
+html[data-theme="light"] .assistant-discovery-controls select,
+html[data-theme="light"] .assistant-refine-playlist select,
+html[data-theme="light"] .assistant-refine-playlist input,
+html[data-theme="light"] .assistant-voice-controls select,
+html[data-theme="light"] .assistant-playlist-action select,
+html[data-theme="light"] .assistant-collaborator-list select,
+html[data-theme="light"] .assistant-invite-role select,
+html[data-theme="light"] .assistant-input-row input,
+html[data-theme="light"] .assistant-room-invite input,
+html[data-theme="light"] .assistant-journal-input,
+html[data-theme="light"] .dashboard-journal-form select,
+html[data-theme="light"] .dashboard-journal-form textarea {
+  color: #29243a;
+  background: #fff;
+  border-color: #d9d4e4;
+}
+
+html[data-theme="light"] .assistant-input-row input::placeholder,
+html[data-theme="light"] .dashboard-journal-form textarea::placeholder {
+  color: #777184;
+  opacity: 1;
+}
+
+html[data-theme="light"] .assistant-discovery-controls button,
+html[data-theme="light"] .assistant-playlist-row button,
+html[data-theme="light"] .assistant-refine-playlist button,
+html[data-theme="light"] .dashboard-journal-form button {
+  color: #fff;
+  background: #6748d6;
+  border-color: #6748d6;
+}
+
+html[data-theme="light"] .assistant-discovery-controls button:hover:not(:disabled),
+html[data-theme="light"] .assistant-playlist-row button:hover:not(:disabled),
+html[data-theme="light"] .assistant-refine-playlist button:hover:not(:disabled),
+html[data-theme="light"] .dashboard-journal-form button:hover:not(:disabled) {
+  background: #5336bd;
+  border-color: #5336bd;
+}
+
+html[data-theme="light"] .assistant-discover-copy h2,
+html[data-theme="light"] .assistant-playlist-tools h2,
+html[data-theme="light"] .assistant-track-info strong,
+html[data-theme="light"] .assistant-collaborator-list h3,
+html[data-theme="light"] .dashboard-dna-group h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .assistant-discover-copy p,
+html[data-theme="light"] .assistant-privacy,
+html[data-theme="light"] .assistant-track-info span,
+html[data-theme="light"] .assistant-track-info a,
+html[data-theme="light"] .assistant-session-player span,
+html[data-theme="light"] .assistant-session-track-list li span:last-child,
+html[data-theme="light"] .assistant-room-heading p,
+html[data-theme="light"] .assistant-room-participants span {
+  color: #655f73;
+}
+
+html[data-theme="light"] .assistant-discover-tabs button,
+html[data-theme="light"] .assistant-prompts button {
+  color: #514b63;
+  background: #fff;
+  border-color: #ded9e8;
+}
+
+html[data-theme="light"] .assistant-discover-tabs button[aria-pressed="true"] {
+  color: #4b30aa;
+  background: #eee9ff;
+  border-color: #c9bcf4;
+}
+
+html[data-theme="light"] .assistant-message > p {
+  color: #393448;
+}
+
+html[data-theme="light"] .assistant-message-assistant {
+  background: #f7f5fb;
+  border-color: #e8e3f0;
+}
+
+html[data-theme="light"] .assistant-message-user {
+  background: #eee9ff;
+  border-color: #ddd3fb;
+}
+
+html[data-theme="light"] .assistant-track {
+  background: #fff;
+  border-color: #e4dfeb;
+}
+
+html[data-theme="light"] .assistant-track-explanation,
+html[data-theme="light"] .assistant-status,
+html[data-theme="light"] .assistant-typing {
+  color: #5b42ae;
+}
+
+html[data-theme="light"] .assistant-room-kicker {
+  color: #5b42ae !important;
+}
+
+html[data-theme="light"] .assistant-error,
+html[data-theme="light"] .assistant-room-panel [role="alert"] {
+  color: #a12f43;
+}
+
+html[data-theme="light"] .assistant-public-toggle {
+  color: #514b63 !important;
+}
+
+html[data-theme="light"] .assistant-session-player,
+html[data-theme="light"] .assistant-room-panel {
+  color: #342d45;
+  background: #f5f1ff;
+  border-color: #ddd2fb;
+}
+
+html[data-theme="light"] .assistant-session-track-list li {
+  color: #433d52;
+}
+
+html[data-theme="light"] .assistant-playlist-row,
+html[data-theme="light"] .assistant-collaborator-list {
+  border-color: #e5e0eb;
+}
+
+html[data-theme="light"] .dashboard-dna-chip {
+  color: #4f369e;
+  background: #f0ecff;
+  border-color: #ded5fa;
+}
+
+html[data-theme="light"] .camera-action-button,
+html[data-theme="light"] .mood-retry-button {
+  color: #5235b5;
+  background: #f1edff;
+  border-color: #d9cdfa;
+}
+
+html[data-theme="light"] .camera-action-button:hover:not(:disabled),
+html[data-theme="light"] .mood-retry-button:hover:not(:disabled) {
+  background: #e6dfff;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  accent-color: #6748d6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .app-shell,
+  .site-header,
+  .experience-card,
+  .assistant-panel,
+  .dashboard-empty,
+  input,
+  select,
+  textarea {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+}
